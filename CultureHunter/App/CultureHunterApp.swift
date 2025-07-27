@@ -26,36 +26,40 @@ class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
 struct CultureHunterApp: App {
     @StateObject private var appState = AppState()
     @StateObject private var avatarViewModel = AvatarViewModel()
-    
+    @State private var showSplash = true // <--- AGGIUNGI QUESTO
+
     let persistenceController = PersistenceController.shared
-    
+
     init() {
         UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
     }
 
     var body: some Scene {
         WindowGroup {
-            ContentView(avatarViewModel: avatarViewModel)
-                .environmentObject(appState)
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
-                .onAppear {
-                    appState.checkFirstLaunch()
-                    
-                }
-                .sheet(isPresented: $appState.showingTutorial) {
-                    MasterTutorialView(
-                        isPresented: $appState.showingTutorial,
-                        avatarViewModel: avatarViewModel,
-                        skipAvatarCreation: true
-                    )
-                }
-                .fullScreenCover(isPresented: $appState.showingAvatarCreation) {
-                    MasterTutorialView(
-                        isPresented: $appState.showingAvatarCreation,
-                        avatarViewModel: avatarViewModel,
-                        skipAvatarCreation: false
-                    )
-                }
+            if showSplash {
+                SplashView(isActive: $showSplash)
+            } else {
+                ContentView(avatarViewModel: avatarViewModel)
+                    .environmentObject(appState)
+                    .environment(\.managedObjectContext, persistenceController.container.viewContext)
+                    .onAppear {
+                        appState.checkFirstLaunch()
+                    }
+                    .sheet(isPresented: $appState.showingTutorial) {
+                        MasterTutorialView(
+                            isPresented: $appState.showingTutorial,
+                            avatarViewModel: avatarViewModel,
+                            skipAvatarCreation: true
+                        )
+                    }
+                    .fullScreenCover(isPresented: $appState.showingAvatarCreation) {
+                        MasterTutorialView(
+                            isPresented: $appState.showingAvatarCreation,
+                            avatarViewModel: avatarViewModel,
+                            skipAvatarCreation: false
+                        )
+                    }
+            }
         }
     }
 }
