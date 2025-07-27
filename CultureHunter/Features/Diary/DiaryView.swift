@@ -175,12 +175,6 @@ struct DiaryView: View {
         return formatter.string(from: date)
     }
 
-    private func formatTime(_ timeInSeconds: Double) -> String {
-        let minutes = Int(timeInSeconds) / 60
-        let seconds = Int(timeInSeconds) % 60
-        return String(format: "%d:%02d", minutes, seconds)
-    }
-
     private func readText(_ text: String) {
         do {
             try AVAudioSession.sharedInstance().setActive(true)
@@ -198,7 +192,9 @@ struct DiaryView: View {
                 DispatchQueue.main.async {
                     self.isReading = false
                 }
-            }, onStart: {}, onError: { error in
+            }, onStart: {
+                //vuoto
+            }, onError: { error in
                 DispatchQueue.main.async {
                     self.isReading = false
                     self.errorMessage = "Errore durante la lettura: \(error)"

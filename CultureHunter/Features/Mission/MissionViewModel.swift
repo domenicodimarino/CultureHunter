@@ -34,12 +34,6 @@ class MissionViewModel: ObservableObject {
     private var notificationObserver: NSObjectProtocol?
     
     private let notificationManager = NotificationManager()
-        
-        private func rescheduleNotifications() {
-            notificationManager.cancelMissionNotifications()
-            
-            scheduleNextDailyMission()
-        }
     
     init(avatarViewModel: AvatarViewModel? = nil) {
         self.avatarViewModel = avatarViewModel

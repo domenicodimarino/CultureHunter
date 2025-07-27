@@ -142,7 +142,9 @@ struct BadgeDetailView: View {
                 onComplete: {
                     DispatchQueue.main.async { self.isReading = false }
                 },
-                onStart: {},
+                onStart: {
+                    //messo da implementazione
+                },
                 onError: { error in
                     DispatchQueue.main.async {
                         self.isReading = false

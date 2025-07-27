@@ -93,12 +93,6 @@ class POIPersistenceManager {
         return getDiscoveryData(for: id, context: context)?.history
     }
 
-    private func getFullPath(for fileName: String) -> String {
-        let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
-        let fileURL = documentsDirectory.appendingPathComponent("POIPhotos/\(fileName)")
-        return fileURL.path
-    }
-
     private func savePhotoToFileSystem(photo: UIImage, fileName: String) -> String? {
         let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
         let directoryURL = documentsDirectory.appendingPathComponent("POIPhotos")

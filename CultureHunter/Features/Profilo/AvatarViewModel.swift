@@ -43,7 +43,6 @@ class AvatarViewModel: ObservableObject {
     }
     
     func setSkin(_ skin: String) {
-        let genderPrefix = avatar.gender == .male ? "male_" : "female_"
         
         let bodyBaseName = "010 body Body_color"
         avatar.skin = "\(bodyBaseName) \(skin)"
@@ -71,7 +70,6 @@ class AvatarViewModel: ObservableObject {
     
     func setEyes(_ eyes: String) {
         
-        let genderPrefix = avatar.gender == .male ? "male_" : "female_"
         
         let eyeBaseName = "105 eye_color Eye_Color"
         avatar.eyes = "\(eyeBaseName) \(eyes)"

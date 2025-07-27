@@ -28,7 +28,7 @@ class BadgeManager: ObservableObject {
         } else {
             badges = [
                 BadgeModel(cityName: "Salerno", totalPOI: 16, certifiedPOI: 0, unlockedDate: nil, discoveredImageNames: ["castello_arechi","chiesa_monte_morti","chiesa_sangiorgio","chiesa_ssannunziata","duomo_salerno","giardino_minerva","museo_archeologico","museo_diocesano_salerno","museo_sbarco","museo_virtuale","piazza_liberta","porto_salerno","saragnano","stadio_arechi","teatro_verdi","velia"], cityStory: ""),
-                BadgeModel(cityName: "Cetara", totalPOI: 5, certifiedPOI: 0, unlockedDate: nil, discoveredImageNames: ["chiesa_sanpietro","costantinopoli","fabbrica_nettuno","piazza_sanfra","torre_di_cetara"], cityStory: ""),
+                BadgeModel(cityName: "Cetara", totalPOI: 5, certifiedPOI: 5, unlockedDate: nil, discoveredImageNames: ["chiesa_sanpietro","costantinopoli","fabbrica_nettuno","piazza_sanfra","torre_di_cetara"], cityStory: ""),
                 BadgeModel(cityName: "Cava de' Tirreni", totalPOI: 11, certifiedPOI: 0, unlockedDate: nil, discoveredImageNames: ["caduti", "abbazia","chiesa_avvocatella","chiesa_sanlo","duomo_cava","giardini_sangio","madonna_olmo","purgatorio","santuario","villa_comunale","chiesa_sanrocco"], cityStory: ""),
             ]
             
@@ -93,7 +93,6 @@ class BadgeManager: ObservableObject {
 
     
     private func generateCityStoryWithGroq(cityName: String, mappedPOIs: [MappedPOI], completion: @escaping (String?) -> Void) {
-        let poiNames = mappedPOIs.filter { $0.city == cityName }.map { $0.diaryPlaceName }
         let systemPrompt = """
         Racconta una storia coinvolgente di come è nata la città di \(cityName) e come la troviamo ad oggi. 
         """
@@ -102,7 +101,10 @@ class BadgeManager: ObservableObject {
             ["role": "system", "content": systemPrompt],
             ["role": "user", "content": userPrompt]
         ]
-        guard let url = URL(string: "https://api.groq.com/openai/v1/chat/completions") else { completion(nil); return }
+        guard let url = URL(string: "https://api.groq.com/openai/v1/chat/completions") else {
+            completion(nil);
+            return
+        }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.addValue("Bearer YOUR_GROQ_API_KEY", forHTTPHeaderField: "Authorization")
@@ -112,7 +114,11 @@ class BadgeManager: ObservableObject {
             "messages": messagesPayload,
             "temperature": 0.7
         ]
-        guard let httpBody = try? JSONSerialization.data(withJSONObject: body) else { completion(nil); return }
+        guard let httpBody = try? JSONSerialization.data(withJSONObject: body)
+        else {
+            completion(nil);
+            return
+        }
         request.httpBody = httpBody
         URLSession.shared.dataTask(with: request) { data, _, error in
             guard let data = data,
