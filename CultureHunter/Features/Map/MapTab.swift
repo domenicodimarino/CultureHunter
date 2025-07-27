@@ -61,7 +61,7 @@ struct MapTab: View {
                                 Text("Sei vicino a \(poi.diaryPlaceName)!")
                                     .font(.headline)
                                     .fontWeight(.bold)
-                                    .foregroundColor(.white)
+                                    .foregroundColor(Color.primary)
                                 Spacer()
                             }
                             .padding(.top, 12)
@@ -69,7 +69,7 @@ struct MapTab: View {
                             Text("Aggiungilo al tuo diario scattando una foto!")
                                 .font(.body)
                                 .multilineTextAlignment(.center)
-                                .foregroundColor(.white)
+                                .foregroundColor(Color.secondary)
 
                             Button(action: {
                                 showCamera = true
@@ -80,17 +80,19 @@ struct MapTab: View {
                                         .resizable()
                                         .aspectRatio(contentMode: .fit)
                                         .frame(height: 28)
-                                        .foregroundColor(.blue)
+                                        .foregroundColor(Color.accentColor)
                                     Text("SCATTA")
                                         .font(.title2)
                                         .fontWeight(.bold)
-                                        .foregroundColor(.white)
+                                        .foregroundColor(Color.primary)
                                 }
                                 .padding(.vertical, 10)
                                 .padding(.horizontal, 32)
-                                .background(Color.black)
-                                .cornerRadius(28)
-                                .shadow(radius: 6, y: 4)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 28)
+                                        .fill(Color(.systemBackground))
+                                        .shadow(color: Color(.black).opacity(0.08), radius: 6, y: 4)
+                                )
                             }
                             .padding(.bottom, 8)
                         }
@@ -99,8 +101,8 @@ struct MapTab: View {
                         .padding(.bottom, 20)
                         .background(
                             RoundedRectangle(cornerRadius: 28)
-                                .fill(Color.black.opacity(0.85))
-                                .shadow(radius: 8)
+                                .fill(Color(.systemBackground).opacity(0.92))
+                                .shadow(color: Color(.black).opacity(0.12), radius: 8)
                         )
                         .padding(.horizontal, 24)
                         .padding(.bottom, 60)
