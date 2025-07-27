@@ -3,7 +3,7 @@ import SwiftUI
 struct BadgeView: View {
     @ObservedObject var manager: BadgeManager
     @State private var selectedBadge: BadgeModel?
-    let allMappedPOIs: [MappedPOI] // <--- aggiungi questo parametro!
+    let allMappedPOIs: [MappedPOI]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 32) {

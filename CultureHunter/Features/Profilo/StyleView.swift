@@ -11,7 +11,7 @@ struct StyleView: View {
     @State private var previewViewModel = AvatarViewModel()
     
     var body: some View {
-        ScrollView { // <--- AVVOLGI TUTTO IN UNO SCROLLVIEW
+        ScrollView {
             VStack {
                 Text("Cambio stile")
                     .font(.largeTitle)

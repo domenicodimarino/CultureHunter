@@ -5,7 +5,7 @@ import CoreData
 class POIPersistenceManager {
     static let shared = POIPersistenceManager()
 
-    // Salva o aggiorna la scoperta di un POI
+    
     func savePOIDiscovery(
         id: UUID,
         photo: UIImage?,
@@ -29,7 +29,7 @@ class POIPersistenceManager {
         poi.discoveredDate = Date()
         poi.history = history
 
-        // Salva la foto se presente
+        
         var photoPath: String? = nil
         if let photo = photo {
             let fileName = "\(id.uuidString).jpg"
@@ -46,33 +46,29 @@ class POIPersistenceManager {
         return photoPath
     }
 
-    // Verifica se il POI è stato scoperto
+   
     func isDiscovered(id: UUID, context: NSManagedObjectContext) -> Bool {
         let fetchRequest: NSFetchRequest<POIEntity> = POIEntity.fetchRequest()
         fetchRequest.predicate = NSPredicate(format: "id == %@", id as CVarArg)
         return ((try? context.fetch(fetchRequest))?.first?.isDiscovered ?? false)
     }
 
-    // Recupera i dati di scoperta del POI
     func getDiscoveryData(for id: UUID, context: NSManagedObjectContext) -> POIEntity? {
         let fetchRequest: NSFetchRequest<POIEntity> = POIEntity.fetchRequest()
         fetchRequest.predicate = NSPredicate(format: "id == %@", id as CVarArg)
         return (try? context.fetch(fetchRequest))?.first
     }
 
-    // Recupera tutti i POI scoperti
     func getAllPOIs(context: NSManagedObjectContext) -> [POIEntity] {
         let fetchRequest: NSFetchRequest<POIEntity> = POIEntity.fetchRequest()
         return (try? context.fetch(fetchRequest)) ?? []
     }
 
-    // Rimuove la scoperta di un POI (e la relativa foto)
     func removePOIDiscovery(id: UUID, context: NSManagedObjectContext) {
         let fetchRequest: NSFetchRequest<POIEntity> = POIEntity.fetchRequest()
         fetchRequest.predicate = NSPredicate(format: "id == %@", id as CVarArg)
         guard let poi = (try? context.fetch(fetchRequest))?.first else { return }
 
-        // Rimuovi la foto dal file system
         if let photoPath = poi.photoPath, FileManager.default.fileExists(atPath: photoPath) {
             do {
                 try FileManager.default.removeItem(atPath: photoPath)
@@ -82,25 +78,21 @@ class POIPersistenceManager {
             }
         }
 
-        // Cancella il POI dal database
         context.delete(poi)
         try? context.save()
         print("🗑️ POI rimosso: \(id.uuidString)")
     }
 
-    // Salva la storia (history) di un POI già scoperto
     func savePOIHistory(id: UUID, history: String?, context: NSManagedObjectContext) {
         guard let poi = getDiscoveryData(for: id, context: context) else { return }
         poi.history = history
         try? context.save()
     }
 
-    // Carica la storia persistente per un POI
     func loadPOIHistory(id: UUID, context: NSManagedObjectContext) -> String? {
         return getDiscoveryData(for: id, context: context)?.history
     }
 
-    // ----------- FOTO ----------
     private func getFullPath(for fileName: String) -> String {
         let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
         let fileURL = documentsDirectory.appendingPathComponent("POIPhotos/\(fileName)")
@@ -121,13 +113,11 @@ class POIPersistenceManager {
             }
         }
 
-        // --- SALVA IMMAGINE ---
         if let imageData = photo.jpegData(compressionQuality: 0.7) {
             do {
                 try imageData.write(to: fileURL)
                 print("✅ Immagine salvata in: \(fileURL.path)")
 
-                // --- SALVA FILE DI TESTO ---
                 let testFileURL = documentsDirectory.appendingPathComponent("test.txt")
                 try "ciao!".write(to: testFileURL, atomically: true, encoding: .utf8)
                 print("✅ File di testo salvato in: \(testFileURL.path)")

@@ -18,9 +18,8 @@ struct MappedPOI: Identifiable, Hashable {
     var discoveredDate: Date?
     let imageName: String
 
-    // --- Nuovi campi dinamici ---
-    var yearBuilt: String?     // Anno costruzione (opzionale)
-    var history: String?       // Storia generata (opzionale)
+    var yearBuilt: String?
+    var history: String?   
 
     var photo: UIImage? {
             guard let fileName = photoPath else { return nil }

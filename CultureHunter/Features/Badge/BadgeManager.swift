@@ -19,7 +19,7 @@ class BadgeManager: ObservableObject {
             badges = saved.map { badge in
                 var b = badge
                 b.cityStory = badge.cityStory
-                // PATCH: imposta la data se il badge è già sbloccato!
+                
                 if b.certifiedPOI >= b.totalPOI && b.unlockedDate == nil {
                     b.unlockedDate = Date()
                 }
@@ -31,7 +31,7 @@ class BadgeManager: ObservableObject {
                 BadgeModel(cityName: "Cetara", totalPOI: 5, certifiedPOI: 0, unlockedDate: nil, discoveredImageNames: ["chiesa_sanpietro","costantinopoli","fabbrica_nettuno","piazza_sanfra","torre_di_cetara"], cityStory: ""),
                 BadgeModel(cityName: "Cava de' Tirreni", totalPOI: 11, certifiedPOI: 0, unlockedDate: nil, discoveredImageNames: ["caduti", "abbazia","chiesa_avvocatella","chiesa_sanlo","duomo_cava","giardini_sangio","madonna_olmo","purgatorio","santuario","villa_comunale","chiesa_sanrocco"], cityStory: ""),
             ]
-            // PATCH: imposta la data per tutti i badge già sbloccati
+            
             for i in badges.indices {
                 if badges[i].certifiedPOI >= badges[i].totalPOI && badges[i].unlockedDate == nil {
                     badges[i].unlockedDate = Date()
@@ -68,7 +68,7 @@ class BadgeManager: ObservableObject {
         }
         if badges[index].certifiedPOI >= badges[index].totalPOI, badges[index].unlockedDate == nil {
             badges[index].unlockedDate = Date()
-            // Genera la storia della città con Groq
+            
             generateCityStoryWithGroq(cityName: city, mappedPOIs: mappedPOIs) { [weak self] storia in
                 DispatchQueue.main.async {
                     if let storia = storia {
@@ -91,7 +91,7 @@ class BadgeManager: ObservableObject {
         saveBadgesProgress()
     }
 
-    // Funzione per chiamare Groq e generare la storia della città
+    
     private func generateCityStoryWithGroq(cityName: String, mappedPOIs: [MappedPOI], completion: @escaping (String?) -> Void) {
         let poiNames = mappedPOIs.filter { $0.city == cityName }.map { $0.diaryPlaceName }
         let systemPrompt = """
@@ -129,13 +129,13 @@ class BadgeManager: ObservableObject {
 }
 
 extension BadgeManager {
-    /// Carica la storia della città, se non presente la genera con Groq
+    
     func fetchCityStoryIfNeeded(for city: String, mappedPOIs: [MappedPOI], completion: @escaping (String?) -> Void) {
-        // Cerca il badge corrispondente
+        
         if let badge = badges.first(where: { $0.cityName == city }), !badge.cityStory.isEmpty {
             completion(badge.cityStory)
         } else if let idx = badges.firstIndex(where: { $0.cityName == city }) {
-            // Genera la storia con Groq
+            
             generateCityStoryWithGroq(cityName: city, mappedPOIs: mappedPOIs) { [weak self] storia in
                 DispatchQueue.main.async {
                     if let storia = storia {

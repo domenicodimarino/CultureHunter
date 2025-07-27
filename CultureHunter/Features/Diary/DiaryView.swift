@@ -14,9 +14,6 @@ struct DiaryView: View {
     @State private var speechSynthesizer = AVSpeechSynthesizer()
     @State private var synthesizerDelegate: SpeechSynthesizerDelegate?
 
-    private var placeData: Place? {
-        PlacesData.shared.places.first { $0.name == poi.diaryPlaceName }
-    }
 
     var body: some View {
         ZStack {
@@ -138,7 +135,7 @@ struct DiaryView: View {
                 showError = true
             }
 
-            // PATCH: Carica la storia persistente, oppure genera SOLO SE NON ESISTE!
+            
             if let savedHistory = viewModel.persistenceManager.loadPOIHistory(id: poi.id, context: context) {
                 localHistory = savedHistory
             } else if let history = poi.history, !history.isEmpty {
@@ -158,7 +155,7 @@ struct DiaryView: View {
             }
         }
         .onReceive(viewModel.$mappedPOIs) { mappedPOIs in
-            // Aggiorna la storia locale se cambia nel modello!
+            
             if let updatedPOI = mappedPOIs.first(where: { $0.id == poi.id }) {
                 localHistory = updatedPOI.history
             }

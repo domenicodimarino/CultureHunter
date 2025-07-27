@@ -13,12 +13,9 @@ struct ContentView: View {
     @StateObject private var badgeManager = BadgeManager()
     @StateObject private var missionViewModel = MissionViewModel()
 
-    // Inizializzatore per passare il context a POIViewModel
     init(avatarViewModel: AvatarViewModel) {
         _avatarViewModel = StateObject(wrappedValue: avatarViewModel)
-        // 👇 PRIMA inserisci i POI iniziali!
                 POIPersistenceManager.shared.bootstrapInitialPOIsIfNeeded(context: PersistenceController.shared.container.viewContext)
-                // 👇 POIViewModel trova già i POI nel DB
                 _poiViewModel = StateObject(wrappedValue: POIViewModel(context: PersistenceController.shared.container.viewContext))
     }
 

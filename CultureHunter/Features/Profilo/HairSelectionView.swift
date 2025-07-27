@@ -3,7 +3,6 @@
 //  CultureHunter
 //
 //  Created by Domenico Di Marino on 04/07/25.
-//  Ottimizzato il 08/07/25.
 //
 
 import SwiftUI

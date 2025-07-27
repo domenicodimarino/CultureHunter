@@ -4,7 +4,7 @@ import AVFoundation
 struct BadgeDetailView: View {
     @Binding var badge: BadgeModel
     @ObservedObject var manager: BadgeManager
-    var mappedPOIs: [MappedPOI] // <-- AGGIUNGI QUESTO PARAMETRO!
+    var mappedPOIs: [MappedPOI]
 
     @State private var isReading: Bool = false
     @State private var errorMessage: String? = nil
@@ -22,7 +22,7 @@ struct BadgeDetailView: View {
                     .bold()
                     .padding(.bottom, 8)
 
-                // Se la storia c'è, la mostra!
+                
                 if let cityStory = localCityStory, !cityStory.isEmpty {
                     HStack {
                         Text("Storia della città")
@@ -99,7 +99,7 @@ struct BadgeDetailView: View {
                 showError = true
             }
 
-            // Mostra subito la storia se già presente
+            
             if !badge.cityStory.isEmpty {
                 localCityStory = badge.cityStory
             } else if !loadingStory {
@@ -109,7 +109,7 @@ struct BadgeDetailView: View {
                         loadingStory = false
                         if let storia = storia, !storia.isEmpty {
                             localCityStory = storia
-                            badge.cityStory = storia // Aggiorna anche il binding!
+                            badge.cityStory = storia 
                             manager.saveBadgesProgress()
                         }
                     }

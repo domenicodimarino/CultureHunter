@@ -7,8 +7,8 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
     @Published var lastLocation: CLLocation?
     private var notificationManager = NotificationManager()
     
-    private var allPOIs: [MappedPOI] = []    // Tutti i POI disponibili nel gioco
-    private(set) var monitoredPOIs: [MappedPOI] = [] // Quelli attualmente monitorati
+    private var allPOIs: [MappedPOI] = []
+    private(set) var monitoredPOIs: [MappedPOI] = []
 
     override init() {
         super.init()
@@ -22,26 +22,20 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
         manager.requestAlwaysAuthorization()
     }
 
-    /// Chiamata con la lista completa dei POI (da ContentView)
     func setAllPOIs(_ pois: [MappedPOI]) {
         allPOIs = pois
         updateMonitoredPOIs()
     }
 
-    /// Aggiorna la lista dei POI monitorati in base alla posizione attuale
     func updateMonitoredPOIs() {
         guard let userLoc = lastLocation else { return }
         
-        // Escludi quelli già scoperti
         let undiscovered = allPOIs.filter { !$0.isDiscovered }
-        // Ordina per distanza
         let sorted = undiscovered.sorted {
             userLoc.distance(from: CLLocation(latitude: $0.coordinate.latitude, longitude: $0.coordinate.longitude)) <
             userLoc.distance(from: CLLocation(latitude: $1.coordinate.latitude, longitude: $1.coordinate.longitude))
         }
-        // Tieni i 20 più vicini
         let toMonitor = Array(sorted.prefix(20))
-        // Se sono diversi da quelli già monitorati, aggiorna
         if toMonitor.map(\.id) != monitoredPOIs.map(\.id) {
             startMonitoringPOIs(pois: toMonitor)
         }

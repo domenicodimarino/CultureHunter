@@ -13,14 +13,12 @@ class POIViewModel: ObservableObject {
         fetchAllPOIs()
     }
 
-    /// Carica tutti i POI scoperti da CoreData
     func fetchAllPOIs() {
         let entities = persistenceManager.getAllPOIs(context: context)
         self.mappedPOIs = entities.compactMap { $0.asMappedPOI() }
         print("📍 Caricati \(mappedPOIs.count) POI da CoreData, di cui \(mappedPOIs.filter { $0.isDiscovered }.count) scoperti")
     }
 
-    /// Aggiorna la storia di un POI nella lista (e su CoreData)
     func updateHistory(for id: UUID, history: String?) {
         if let index = mappedPOIs.firstIndex(where: { $0.id == id }) {
             mappedPOIs[index].history = history
@@ -28,7 +26,6 @@ class POIViewModel: ObservableObject {
         }
     }
 
-    /// Segna un POI come scoperto (salva su CoreData e aggiorna la lista)
     func markPOIDiscovered(id: UUID, photo: UIImage, city: String, badgeManager: BadgeManager, nomeUtente: String) {
         guard let index = mappedPOIs.firstIndex(where: { $0.id == id }) else {
             print("❌ POI non trovato con ID: \(id)")
@@ -76,7 +73,7 @@ class POIViewModel: ObservableObject {
 
         mappedPOIs[index] = updatedPOI
 
-        // Se la storia è assente, chiama Groq (o la tua funzione di fetch online)
+
         if mappedPOIs[index].history == nil {
             fetchHistoryForPOI(poi: updatedPOI) { storia in
                 DispatchQueue.main.async {
@@ -96,7 +93,6 @@ class POIViewModel: ObservableObject {
         return mappedPOIs.filter { $0.isDiscovered }
     }
 
-    /// Rimuove la scoperta di un POI (da CoreData e dalla lista)
     func removePOIDiscovery(id: UUID) {
         persistenceManager.removePOIDiscovery(id: id, context: context)
 

@@ -25,20 +25,20 @@ func fetchHistoryForPOI(poi: MappedPOI, completion: @escaping (String?) -> Void)
                     ]
                     groqChat(messagesPayload: messagesPayload, completion: completion)
                 } else {
-                    // Se la pagina esiste ma la sezione "Storia" o il summary sono vuoti, usa Groq
+                    
                     print("Prendo non da wikipedia (storia/summary vuoto)")
                     generateGroqText(poi: poi, completion: completion)
                 }
             }
         } else {
-            // Se la pagina Wikipedia non è accettabile o non esiste, usa Groq
+            
             print("Prendo non da wikipedia (pagina non accettabile o non trovata)")
             generateGroqText(poi: poi, completion: completion)
         }
     }
 }
 
-// Funzione di generazione testo Groq
+
 private func generateGroqText(poi: MappedPOI, completion: @escaping (String?) -> Void) {
     let systemPrompt = "Scrivi una breve storia sull'origine di questo luogo e sull'utilizzo che ne è stato fatto nel tempo, fino ai giorni nostri, senza aggiungere informazioni non fornite né fare riferimento alla città in cui si trova."
     let userPrompt = """
@@ -55,23 +55,20 @@ private func generateGroqText(poi: MappedPOI, completion: @escaping (String?) ->
     groqChat(messagesPayload: messagesPayload, completion: completion)
 }
 
-// Controlla che il titolo wikipedia trovato sia accettabile come POI e NON solo città/provincia
+
 private func isAcceptableWikiPage(for poi: MappedPOI, wikiTitle: String) -> Bool {
     let normalizedTitle = wikiTitle.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
     let normalizedPOI = poi.diaryPlaceName.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
     let normalizedCity = poi.city.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
     let normalizedProvince = poi.province.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
-    // Non accettare la città o la provincia come titolo
+    
     if normalizedTitle == normalizedCity || normalizedTitle == normalizedProvince {
         return false
     }
-    // Accetta solo se il titolo contiene il nome del POI
+    
     return normalizedTitle.contains(normalizedPOI)
 }
 
-// --------- NUOVA LOGICA Wikipedia ---------
-
-// Prova a trovare il titolo Wikipedia più specifico e corretto
 private func fetchBestWikipediaPageName(for poi: MappedPOI, completion: @escaping (String?) -> Void) {
     let candidates = [
         "\(poi.diaryPlaceName) (\(poi.city))",
@@ -82,12 +79,12 @@ private func fetchBestWikipediaPageName(for poi: MappedPOI, completion: @escapin
     tryWikipediaPagesSequentially(candidates: candidates, poi: poi, completion: completion)
 }
 
-// Prova ogni candidato finché non trova una pagina valida (non di disambiguazione)
+
 private func tryWikipediaPagesSequentially(candidates: [String], poi: MappedPOI, completion: @escaping (String?) -> Void) {
     var remaining = candidates
     func tryNext() {
         guard let name = remaining.first else {
-            // Fallback: ricerca fuzzy Wikipedia API
+            
             searchWikipedia(for: poi) { fuzzyTitle in
                 completion(fuzzyTitle)
             }
@@ -108,7 +105,7 @@ private func tryWikipediaPagesSequentially(candidates: [String], poi: MappedPOI,
     tryNext()
 }
 
-// Ricerca Wikipedia API: trova la voce migliore col nome + città
+
 private func searchWikipedia(for poi: MappedPOI, completion: @escaping (String?) -> Void) {
     let query = "\(poi.diaryPlaceName) \(poi.city)"
     let urlStr = "https://it.wikipedia.org/w/api.php?action=query&list=search&srsearch=\(query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? query)&format=json"
@@ -127,9 +124,6 @@ private func searchWikipedia(for poi: MappedPOI, completion: @escaping (String?)
     }.resume()
 }
 
-// --------- FUNZIONI ORIGINALI ---------
-
-// Estrai riassunto Wikipedia REST API
 private func fetchWikipediaSummary(for placeName: String, completion: @escaping (String?) -> Void) {
     let encodedName = placeName.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? placeName
     let urlStr = "https://it.wikipedia.org/api/rest_v1/page/summary/\(encodedName)"
@@ -145,7 +139,7 @@ private func fetchWikipediaSummary(for placeName: String, completion: @escaping 
     }.resume()
 }
 
-// Estrai sezione "Storia" o fallback su summary
+
 private func fetchWikipediaHistorySection(for placeName: String, completion: @escaping (String?) -> Void) {
     let encodedName = placeName.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? placeName
     let urlStr = "https://it.wikipedia.org/w/api.php?action=parse&page=\(encodedName)&prop=sections&format=json"
@@ -180,7 +174,7 @@ private func fetchWikipediaHistorySection(for placeName: String, completion: @es
     }.resume()
 }
 
-// Funzione Groq come in originale
+
 private func groqChat(messagesPayload: [[String: String]], completion: @escaping (String?) -> Void) {
     guard let url = URL(string: "https://api.groq.com/openai/v1/chat/completions") else { completion(nil); return }
     var request = URLRequest(url: url)
