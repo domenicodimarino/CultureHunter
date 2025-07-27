@@ -85,7 +85,7 @@ struct AppInfoTutorialView: View {
             case .badges:
                 tutorialPage(
                     title: "I badge 🏅",
-                    description: "Registrando tutti i punti di interesse di una città, puoi ottenere il suo badge!",
+                    description: "Registrando tutti i punti di interesse di una città, puoi ottenere il suo badge e scoprirne la storia!",
                     videoName: "badge_tutorial"
                 )
             case .shop:

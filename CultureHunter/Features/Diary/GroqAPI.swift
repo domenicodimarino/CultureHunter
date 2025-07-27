@@ -40,7 +40,7 @@ func fetchHistoryForPOI(poi: MappedPOI, completion: @escaping (String?) -> Void)
 
 
 private func generateGroqText(poi: MappedPOI, completion: @escaping (String?) -> Void) {
-    let systemPrompt = "Scrivi una breve storia sull'origine di questo luogo e sull'utilizzo che ne è stato fatto nel tempo, fino ai giorni nostri, senza aggiungere informazioni non fornite né fare riferimento alla città in cui si trova."
+    let systemPrompt = "Racconta una breve storia sull'origine di questo luogo e sull'utilizzo che ne è stato fatto nel tempo, fino ai giorni nostri, senza aggiungere informazioni non fornite e non reali. Non parlare della storia della città in cui si trova, ma solo della storia di questo luogo specifico."
     let userPrompt = """
     Luogo: \(poi.diaryPlaceName)
     Città: \(poi.city)
