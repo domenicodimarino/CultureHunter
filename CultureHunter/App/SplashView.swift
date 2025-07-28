@@ -16,15 +16,10 @@ struct SplashView: View {
     var body: some View {
         ZStack {
             if let player = player {
-                VideoPlayer(player: player)
-                    .onAppear {
-                        player.play() // AUTOPLAY!
-                        // Notifica quando il video è finito
-                        NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: player.currentItem, queue: .main) { _ in
-                            isActive = false
-                        }
-                    }
-                    .edgesIgnoringSafeArea(.all)
+                VideoPlayerContainer(player: player) {
+                    isActive = false
+                }
+                .edgesIgnoringSafeArea(.all)
             }
         }
         .onAppear {
@@ -34,5 +29,28 @@ struct SplashView: View {
                 }
             }
         }
+    }
+}
+
+struct VideoPlayerContainer: UIViewControllerRepresentable {
+    let player: AVPlayer
+    var onFinish: (() -> Void)? = nil
+
+    func makeUIViewController(context: Context) -> UIViewController {
+        let controller = UIViewController()
+        let playerLayer = AVPlayerLayer(player: player)
+        playerLayer.frame = UIScreen.main.bounds
+        playerLayer.videoGravity = .resizeAspectFill
+        controller.view.layer.addSublayer(playerLayer)
+        player.play()
+
+        NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: player.currentItem, queue: .main) { _ in
+            onFinish?()
+        }
+
+        return controller
+    }
+
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {
     }
 }
