@@ -25,7 +25,10 @@ struct SplashView: View {
         .onAppear {
             if player == nil {
                 if let url = Bundle.main.url(forResource: "intro", withExtension: "mp4") {
-                    player = AVPlayer(url: url)
+                    let item = AVPlayerItem(url: url)
+                    let avPlayer = AVPlayer(playerItem: item)
+                    avPlayer.isMuted = true
+                    player = avPlayer
                 }
             }
         }
@@ -42,7 +45,13 @@ struct VideoPlayerContainer: UIViewControllerRepresentable {
         playerLayer.frame = UIScreen.main.bounds
         playerLayer.videoGravity = .resizeAspectFill
         controller.view.layer.addSublayer(playerLayer)
-        player.play()
+
+        if let item = player.currentItem {
+            let observer = PlayerReadyObserver(player: player)
+            item.addObserver(observer, forKeyPath: "status", options: [.new, .initial], context: nil)
+            
+            objc_setAssociatedObject(controller, "playerReadyObserver", observer, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        }
 
         NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: player.currentItem, queue: .main) { _ in
             onFinish?()
@@ -52,5 +61,21 @@ struct VideoPlayerContainer: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {
+    }
+}
+
+class PlayerReadyObserver: NSObject {
+    private weak var player: AVPlayer?
+
+    init(player: AVPlayer) {
+        self.player = player
+    }
+
+    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
+        guard keyPath == "status",
+              let item = object as? AVPlayerItem else { return }
+        if item.status == .readyToPlay {
+            player?.play()
+        }
     }
 }
