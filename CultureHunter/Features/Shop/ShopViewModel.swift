@@ -41,7 +41,7 @@ class ShopViewModel: ObservableObject {
         return colors.map { color in
             ShopItem(
                 assetName: "\(type.assetPrefix) \(style) \(color)",
-                price: 20,
+                price: 45,
                 type: type,
                 isOwned: false
             )
