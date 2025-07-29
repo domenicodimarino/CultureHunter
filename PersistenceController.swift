@@ -1,11 +1,3 @@
-//
-//  PersistenceController.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 23/07/25.
-//
-
-
 import CoreData
 
 struct PersistenceController {

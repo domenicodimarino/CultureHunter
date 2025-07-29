@@ -1,11 +1,3 @@
-//
-//  MasterTutorialView.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 19/07/25.
-//
-
-
 import SwiftUI
 
 struct MasterTutorialView: View {

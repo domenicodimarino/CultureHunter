@@ -1,10 +1,3 @@
-//
-//  AvatarViewModel.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 05/07/25.
-//
-
 import Foundation
 
 class AvatarViewModel: ObservableObject {

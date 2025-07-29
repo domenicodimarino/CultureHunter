@@ -1,10 +1,3 @@
-//
-//  AvatarSpriteKitView.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 05/07/25.
-//
-
 import SwiftUI
 import SpriteKit
 

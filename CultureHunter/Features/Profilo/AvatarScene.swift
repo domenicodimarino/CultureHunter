@@ -1,10 +1,3 @@
-//
-//  AvatarScene.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 05/07/25.
-//
-
 import SpriteKit
 
 final class AvatarScene: SKScene {

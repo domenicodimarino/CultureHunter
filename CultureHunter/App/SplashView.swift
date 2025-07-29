@@ -1,11 +1,3 @@
-//
-//  SplashView.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 27/07/25.
-//
-
-
 import SwiftUI
 import AVKit
 

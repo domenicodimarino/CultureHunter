@@ -1,10 +1,3 @@
-//
-//  GroqAPI.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 22/07/25.
-//
-
 import Foundation
 
 func fetchHistoryForPOI(poi: MappedPOI, completion: @escaping (String?) -> Void) {

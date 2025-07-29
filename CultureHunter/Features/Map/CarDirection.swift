@@ -1,11 +1,3 @@
-//
-//  CarDirection.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 17/07/25.
-//
-
-
 enum CarDirection: String {
     case n, ne, e, se, s, sw, w, nw
     

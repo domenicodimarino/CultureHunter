@@ -1,11 +1,3 @@
-//
-//  AppState.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 19/07/25.
-//
-
-
 import SwiftUI
 
 class AppState: ObservableObject {

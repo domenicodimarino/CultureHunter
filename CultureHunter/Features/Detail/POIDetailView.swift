@@ -1,9 +1,3 @@
-//
-//  POIDetailView.swift
-//  CultureHunter
-//
-//  Created by Giovanni Adinolfi   on 04/07/25.
-//
 import SwiftUI
 
 struct POIDetailView: View {

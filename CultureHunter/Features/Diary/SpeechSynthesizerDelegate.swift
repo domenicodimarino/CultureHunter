@@ -1,9 +1,3 @@
-//
-//  SpeechSynthesizerDelegate.swift
-//  CultureHunter
-//
-//  Created by Giovanni Adinolfi   on 22/07/25.
-//
 import Foundation
 import AVFoundation
 

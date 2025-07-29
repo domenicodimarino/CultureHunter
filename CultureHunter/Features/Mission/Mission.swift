@@ -1,11 +1,3 @@
-//
-//  Mission.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 10/07/25.
-//
-
-
 import Foundation
 
 struct Mission: Identifiable, Codable, Equatable {

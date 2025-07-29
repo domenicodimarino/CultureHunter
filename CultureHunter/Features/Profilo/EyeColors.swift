@@ -1,9 +1,3 @@
-//
-//  EyeColors.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 06/07/25.
-//
 import SwiftUI
 
 struct EyeColors {

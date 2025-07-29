@@ -1,10 +1,3 @@
-//
-//  HairSelectionView.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 04/07/25.
-//
-
 import SwiftUI
 
 struct Hair: Identifiable, Hashable {

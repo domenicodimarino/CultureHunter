@@ -1,9 +1,3 @@
-//
-//  AvatarData.swift
-//  CultureHunter
-//
-//  Created by Domenico Di Marino on 05/07/25.
-//
 struct AvatarData : Codable{
     var name: String
     var gender: Gender
