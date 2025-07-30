@@ -4,11 +4,14 @@ import AVKit
 struct SplashView: View {
     @Binding var isActive: Bool
     @State private var player: AVPlayer? = nil
+    @State private var timer: Timer? = nil
 
     var body: some View {
         ZStack {
             if let player = player {
                 VideoPlayerContainer(player: player) {
+                    timer?.invalidate()
+                    timer = nil
                     isActive = false
                 }
                 .edgesIgnoringSafeArea(.all)
@@ -23,6 +26,14 @@ struct SplashView: View {
                     player = avPlayer
                 }
             }
+            timer = Timer.scheduledTimer(withTimeInterval: 10, repeats: true) { _ in
+                player?.seek(to: .zero)
+                player?.play()
+            }
+        }
+        .onDisappear {
+            timer?.invalidate()
+            timer = nil
         }
     }
 }
@@ -41,7 +52,6 @@ struct VideoPlayerContainer: UIViewControllerRepresentable {
         if let item = player.currentItem {
             let observer = PlayerReadyObserver(player: player)
             item.addObserver(observer, forKeyPath: "status", options: [.new, .initial], context: nil)
-            
             objc_setAssociatedObject(controller, "playerReadyObserver", observer, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         }
 
@@ -52,8 +62,7 @@ struct VideoPlayerContainer: UIViewControllerRepresentable {
         return controller
     }
 
-    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {
-    }
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
 }
 
 class PlayerReadyObserver: NSObject {
