@@ -73,15 +73,6 @@ class POIViewModel: ObservableObject {
 
         mappedPOIs[index] = updatedPOI
 
-
-        if mappedPOIs[index].history == nil {
-            fetchHistoryForPOI(poi: updatedPOI) { storia in
-                DispatchQueue.main.async {
-                    self.updateHistory(for: updatedPOI.id, history: storia)
-                }
-            }
-        }
-
         mappedPOIs = Array(mappedPOIs)
 
         badgeManager.updateBadgeForDiscoveredPOI(city: city, poiID: oldPOI.id, imageName: oldPOI.imageName ?? "", mappedPOIs: mappedPOIs)
