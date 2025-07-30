@@ -4,6 +4,7 @@ struct ProfileView: View {
   
     @ObservedObject var viewModel: AvatarViewModel
     @EnvironmentObject var appState: AppState
+    @State private var showCreditsSheet = false
     
     private let missionTimeHourKey = "missionTimeHourKey"
     private let missionTimeMinuteKey = "missionTimeMinuteKey"
@@ -77,6 +78,22 @@ struct ProfileView: View {
                   Spacer()
                 }
               }
+                HStack {
+                        Text("Crediti Sprite")
+                            .font(.body)
+                        Spacer()
+                        Button(action: {
+                            showCreditsSheet = true
+                        }) {
+                            Image(systemName: "info.circle")
+                                .font(.title2)
+                                .foregroundColor(.blue)
+                        }
+                        .accessibilityLabel("Mostra crediti sprite")
+                    }
+                    .sheet(isPresented: $showCreditsSheet) {
+                        SpriteCreditsView(isPresented: $showCreditsSheet)
+                    }
                 Button {
                     appState.openTutorial()
                 } label: {
@@ -85,6 +102,7 @@ struct ProfileView: View {
                         Spacer()
                     }
                 }
+                
             }
               Section {
                   DatePicker("Orario missione giornaliera", selection: Binding<Date>(get: {
