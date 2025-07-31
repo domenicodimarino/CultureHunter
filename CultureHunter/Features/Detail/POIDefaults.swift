@@ -4,20 +4,6 @@ import Foundation
 struct POIDefaults {
     static let all: [POI] = [
         POI(
-            street: "Via Giuseppe Armenante",
-            streetNumber: "21",
-            city: "Cava de' Tirreni",
-            province: "Salerno",
-            diaryPlaceName: "Casa mia",
-            isDiscovered: false,
-            discoveredTitle: nil,
-            photo: nil,
-            photoPath: nil,
-            latitude: 40.70355755997264,
-            longitude: 14.690757149236486,
-            imageName: "casa_mia"
-        ),
-        POI(
             street: "Via Lannio",
             streetNumber: "2",
             city: "Cetara",
@@ -452,20 +438,6 @@ struct POIDefaults {
             imageName: "villa_comunale"
         ),
         POI(
-            street: "Via Eduardo de Filippis",
-            streetNumber: "171",
-            city: "Cava de' Tirreni",
-            province: "Salerno",
-            diaryPlaceName: "Casa del Dom",
-            isDiscovered: false,
-            discoveredTitle: nil,
-            photo: nil,
-            photoPath: nil,
-            latitude: 40.70847523801939,
-            longitude: 14.709200325060241,
-            imageName: "villa_comunale"
-        ),
-        POI(
             street: "Piazzale Alberto Piccinini",
             streetNumber: "",
             city: "Salerno",
@@ -478,20 +450,6 @@ struct POIDefaults {
             latitude: 40.645228,
             longitude: 14.822551,
             imageName: "stadio_arechi"
-        ),
-        POI(
-            street: "Via del Diritto",
-            streetNumber: "",
-            city: "Fisciano",
-            province: "Salerno",
-            diaryPlaceName: "Università degli Studi di Salerno",
-            isDiscovered: false,
-            discoveredTitle: nil,
-            photo: nil,
-            photoPath: nil,
-            latitude: 40.77252,
-            longitude: 14.79116,
-            imageName: "villa_comunale"
         )
     ]
 }

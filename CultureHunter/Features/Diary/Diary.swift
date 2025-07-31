@@ -15,12 +15,6 @@ class PlacesData {
 
     let places: [Place] = [
         Place(
-            name: "Punto prova casa mia",
-            imageName: "poi_locked",
-            yearBuilt: "1551-1565",
-            location: "Cava de' Tirreni, Salerno",
-        ),
-        Place(
             name: "Torre di Cetara",
             imageName: "poi_locked",
             yearBuilt: "1551-1565",
@@ -212,18 +206,6 @@ class PlacesData {
             imageName: "poi_locked",
             yearBuilt: "1988-1990",
             location: "Salerno",
-        ),
-        Place(
-            name: "Casa del Dom",
-            imageName: "poi_locked",
-            yearBuilt: "2018",
-            location: "Cava de' Tirreni, Salerno",
-        ),
-        Place(
-            name: "Università degli Studi di Salerno",
-            imageName: "poi_locked",
-            yearBuilt: "1860",
-            location: "Fisciano, Salerno",
-        ),
+        )
     ]
 }
