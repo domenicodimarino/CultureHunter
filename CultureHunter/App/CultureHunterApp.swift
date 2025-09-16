@@ -19,7 +19,7 @@ class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
 struct CultureHunterApp: App {
     @StateObject private var appState = AppState()
     @StateObject private var avatarViewModel = AvatarViewModel()
-    @State private var showSplash = true // <--- AGGIUNGI QUESTO
+    @State private var showSplash = true
 
     let persistenceController = PersistenceController.shared
 
